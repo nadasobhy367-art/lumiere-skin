@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lumière Skin — لوميير سكين</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&family=Noto+Naskh+Arabic:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream: #fff0f6;
+  --warm: #ffe0f0;
+  --sand: #f5c0dc;
+  --blush: #f090c0;
+  --rose: #e8186e;
+  --earth: #b01058;
+  --dark: #1a0820;
+  --text: #2a0a1a;
+  --muted: #a06080;
+  --gold: #ff6eb4;
+  --gold-light: #ffc0e0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--cream);
+  color:var(--text);
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+.ar{font-family:'Noto Naskh Arabic',serif;}
+
+/* ── CURSOR ── */
+.cursor{
+  position:fixed;width:8px;height:8px;background:var(--rose);
+  border-radius:50%;pointer-events:none;z-index:9999;
+  transition:transform 0.15s ease;mix-blend-mode:multiply;
+}
+.cursor-ring{
+  position:fixed;width:32px;height:32px;border:1px solid var(--rose);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transition:all 0.3s ease;opacity:0.5;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;width:100%;z-index:100;
+  padding:24px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.4s ease;
+}
+nav.scrolled{
+  background:rgba(250,247,242,0.92);
+  backdrop-filter:blur(12px);
+  padding:16px 5%;
+  border-bottom:1px solid var(--sand);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:400;letter-spacing:0.08em;
+  color:var(--dark);text-decoration:none;
+}
+.nav-logo span{color:var(--rose);}
+.nav-links{display:flex;gap:36px;list-style:none;align-items:center;}
+.nav-links a{
+  font-size:12px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color 0.3s;
+}
+.nav-links a:hover{color:var(--dark);}
+.lang-btn{
+  font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+  background:none;border:1px solid var(--sand);padding:6px 14px;
+  border-radius:20px;cursor:pointer;color:var(--muted);
+  transition:all 0.3s;font-family:'Jost',sans-serif;
+}
+.lang-btn:hover{background:var(--dark);color:var(--cream);border-color:var(--dark);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.hamburger span{width:22px;height:1px;background:var(--dark);display:block;transition:all 0.3s;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:100px 5% 60px;
+  gap:60px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;
+  top:-200px;right:-200px;
+  width:600px;height:600px;
+  background:radial-gradient(circle, rgba(212,184,168,0.25) 0%, transparent 70%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-eyebrow{
+  font-size:11px;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:24px;display:block;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,7vw,88px);
+  font-weight:300;line-height:1.05;
+  color:var(--dark);margin-bottom:28px;
+}
+.hero-title em{
+  font-style:italic;color:var(--rose);
+}
+.hero-title .ar-title{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:clamp(38px,5vw,62px);
+  display:block;color:var(--muted);
+  font-weight:300;line-height:1.3;
+  margin-top:8px;
+}
+.hero-desc{
+  font-size:14px;line-height:1.9;color:var(--muted);
+  max-width:420px;margin-bottom:40px;
+}
+.hero-desc .ar{display:block;margin-top:8px;font-size:13px;direction:rtl;}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+.btn-dark{
+  background:var(--dark);color:var(--cream);
+  padding:14px 32px;border-radius:2px;
+  text-decoration:none;font-size:12px;letter-spacing:0.15em;
+  text-transform:uppercase;transition:all 0.3s;border:1px solid var(--dark);
+}
+.btn-dark:hover{background:var(--rose);border-color:var(--rose);}
+.btn-outline{
+  background:transparent;color:var(--dark);
+  padding:14px 32px;border-radius:2px;
+  text-decoration:none;font-size:12px;letter-spacing:0.15em;
+  text-transform:uppercase;transition:all 0.3s;border:1px solid var(--sand);
+}
+.btn-outline:hover{border-color:var(--dark);}
+.hero-visual{position:relative;}
+.hero-card{
+  background:var(--warm);
+  border-radius:4px;
+  padding:48px 40px;
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:3/4;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.hero-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(212,184,168,0.3) 0%,rgba(184,144,122,0.15) 50%, transparent 100%);
+}
+.hero-blob{
+  position:absolute;top:40px;right:40px;
+  width:180px;height:220px;
+  background:linear-gradient(135deg,var(--blush),var(--rose));
+  border-radius:60% 40% 70% 30% / 50% 60% 40% 50%;
+  opacity:0.6;
+  animation:morphBlob 8s ease-in-out infinite;
+}
+@keyframes morphBlob{
+  0%,100%{border-radius:60% 40% 70% 30% / 50% 60% 40% 50%;}
+  33%{border-radius:40% 60% 30% 70% / 60% 40% 60% 40%;}
+  66%{border-radius:70% 30% 50% 50% / 30% 70% 30% 70%;}
+}
+.hero-card-text{position:relative;z-index:1;}
+.hero-card-label{
+  font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:12px;display:block;
+}
+.hero-card-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:300;color:var(--dark);
+  margin-bottom:6px;
+}
+.hero-card-price{font-size:13px;color:var(--muted);}
+.hero-dots{
+  display:flex;gap:8px;margin-top:20px;
+}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--sand);}
+.hero-dot.active{background:var(--rose);width:20px;border-radius:3px;}
+
+/* ── MARQUEE ── */
+.marquee-wrap{
+  background:var(--dark);
+  padding:14px 0;overflow:hidden;
+  border-top:1px solid rgba(255,255,255,0.05);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.marquee-track{
+  display:flex;gap:60px;
+  animation:marquee 20s linear infinite;
+  white-space:nowrap;
+}
+.marquee-track span{
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--muted);flex-shrink:0;
+}
+.marquee-track .dot{color:var(--gold);font-size:8px;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%)}}
+
+/* ── SECTION COMMONS ── */
+section{padding:100px 5%;}
+.section-label{
+  font-size:10px;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:16px;display:block;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,5vw,56px);font-weight:300;
+  color:var(--dark);line-height:1.1;margin-bottom:16px;
+}
+.section-title .ar{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:0.75em;color:var(--muted);display:block;
+  margin-top:6px;font-weight:300;
+}
+.section-sub{font-size:14px;color:var(--muted);line-height:1.8;max-width:500px;}
+
+/* ── ABOUT STRIP ── */
+.about-strip{
+  background:var(--warm);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;
+}
+.about-text-col{
+  padding:80px 6%;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.about-visual-col{
+  background:linear-gradient(135deg,var(--blush) 0%,var(--rose) 100%);
+  position:relative;overflow:hidden;min-height:400px;
+  display:flex;align-items:center;justify-content:center;
+}
+.about-visual-col::before{
+  content:'L';
+  font-family:'Cormorant Garamond',serif;
+  font-size:280px;font-weight:300;
+  color:rgba(255,255,255,0.12);
+  position:absolute;
+  line-height:1;
+}
+.about-visual-col .float-card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:4px;padding:24px 28px;
+  position:relative;z-index:1;text-align:center;
+}
+.float-card .num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:300;color:white;display:block;
+}
+.float-card p{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.7);}
+.about-text-col p{
+  font-size:14px;line-height:1.9;color:var(--muted);margin-bottom:16px;
+}
+.about-text-col p .ar{direction:rtl;display:block;margin-top:6px;}
+
+/* ── PRODUCTS ── */
+.products-section{background:var(--cream);}
+.products-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:60px;flex-wrap:wrap;gap:20px;
+}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap;}
+.filter-tab{
+  font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+  padding:8px 18px;border-radius:20px;cursor:pointer;
+  border:1px solid var(--sand);background:transparent;
+  color:var(--muted);transition:all 0.25s;font-family:'Jost',sans-serif;
+}
+.filter-tab.active,.filter-tab:hover{
+  background:var(--dark);color:var(--cream);border-color:var(--dark);
+}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+.product-card{
+  cursor:pointer;
+  transition:transform 0.3s ease;
+}
+.product-card:hover{transform:translateY(-6px);}
+.product-card:hover .product-img-wrap::after{opacity:1;}
+.product-img-wrap{
+  position:relative;
+  background:var(--warm);
+  border-radius:3px;
+  aspect-ratio:3/4;
+  overflow:hidden;
+  margin-bottom:18px;
+  display:flex;align-items:center;justify-content:center;
+}
+.product-img-wrap::after{
+  content:'View';
+  position:absolute;inset:0;
+  background:rgba(42,31,26,0.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  color:white;opacity:0;transition:opacity 0.3s;
+}
+.product-illustration{
+  width:80%;height:80%;
+  display:flex;align-items:center;justify-content:center;
+}
+.product-badge{
+  position:absolute;top:14px;left:14px;
+  background:var(--rose);color:white;
+  font-size:9px;letter-spacing:0.15em;text-transform:uppercase;
+  padding:4px 10px;border-radius:2px;
+}
+.product-info{}
+.product-category{
+  font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:6px;display:block;
+}
+.product-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:400;color:var(--dark);
+  margin-bottom:4px;
+}
+.product-name-ar{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:13px;color:var(--muted);
+  display:block;margin-bottom:10px;direction:rtl;
+}
+.product-footer{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.product-price{
+  font-size:15px;font-weight:400;color:var(--dark);
+}
+.product-price .currency{font-size:11px;color:var(--muted);}
+.add-to-cart{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--dark);color:var(--cream);
+  border:none;cursor:pointer;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.25s;
+}
+.add-to-cart:hover{background:var(--rose);}
+
+/* ── RITUAL SECTION ── */
+.ritual-section{
+  background:var(--dark);
+  color:var(--cream);
+}
+.ritual-section .section-label{color:var(--gold);}
+.ritual-section .section-title{color:var(--cream);}
+.ritual-section .section-title .ar{color:rgba(255,255,255,0.4);}
+.ritual-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:40px;margin-top:60px;
+}
+.ritual-step{
+  position:relative;padding-top:32px;
+  border-top:1px solid rgba(255,255,255,0.1);
+}
+.ritual-step::before{
+  content:attr(data-num);
+  position:absolute;top:-18px;left:0;
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;background:var(--dark);
+  padding-right:12px;color:var(--gold);
+  letter-spacing:0.1em;
+}
+.ritual-icon{
+  font-size:28px;margin-bottom:20px;display:block;
+}
+.ritual-step h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:300;margin-bottom:8px;
+}
+.ritual-step h3 .ar{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:14px;color:rgba(255,255,255,0.4);
+  display:block;margin-top:4px;direction:rtl;
+}
+.ritual-step p{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.8;}
+
+/* ── INGREDIENTS ── */
+.ingredients-section{background:var(--warm);}
+.ingredients-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:center;margin-top:60px;
+}
+.ingredient-list{display:flex;flex-direction:column;gap:0;}
+.ingredient-item{
+  padding:22px 0;
+  border-bottom:1px solid var(--sand);
+  display:flex;align-items:center;gap:20px;
+  cursor:pointer;
+  transition:padding-left 0.3s;
+}
+.ingredient-item:hover{padding-left:8px;}
+.ingredient-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;color:var(--rose);min-width:28px;
+}
+.ingredient-name{flex:1;}
+.ingredient-name strong{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:400;color:var(--dark);display:block;
+}
+.ingredient-name span{font-size:12px;color:var(--muted);}
+.ingredient-name .ar{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:13px;color:var(--muted);direction:rtl;display:block;
+}
+.ingredient-arrow{color:var(--sand);font-size:18px;transition:all 0.3s;}
+.ingredient-item:hover .ingredient-arrow{color:var(--rose);}
+.ingredient-visual{
+  background:var(--cream);border-radius:4px;
+  padding:50px;text-align:center;position:relative;
+  overflow:hidden;
+}
+.ingredient-visual::before{
+  content:'';position:absolute;
+  top:-60px;right:-60px;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(212,184,168,0.4) 0%,transparent 70%);
+  border-radius:50%;
+}
+.ingredient-circle{
+  width:200px;height:200px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--blush),var(--rose));
+  margin:0 auto 24px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:64px;
+  position:relative;z-index:1;
+}
+.ingredient-visual p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:300;color:var(--dark);
+}
+.ingredient-visual p .ar{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:14px;color:var(--muted);display:block;direction:rtl;
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials-section{background:var(--cream);}
+.testimonials-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-top:60px;
+}
+.testimonial-card{
+  background:var(--warm);border-radius:4px;
+  padding:32px 28px;position:relative;
+}
+.testimonial-card::before{
+  content:'"';
+  font-family:'Cormorant Garamond',serif;
+  font-size:80px;color:var(--blush);
+  position:absolute;top:10px;right:20px;
+  line-height:1;
+}
+.testimonial-stars{
+  display:flex;gap:4px;margin-bottom:16px;
+}
+.star{color:var(--gold);font-size:12px;}
+.testimonial-text{
+  font-size:14px;line-height:1.8;color:var(--text);
+  margin-bottom:20px;font-style:italic;
+}
+.testimonial-text .ar{
+  font-family:'Noto Naskh Arabic',serif;
+  direction:rtl;display:block;margin-top:8px;
+  font-size:13px;color:var(--muted);
+}
+.testimonial-author{
+  display:flex;align-items:center;gap:12px;
+}
+.author-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blush),var(--rose));
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:white;font-weight:500;
+}
+.author-name{font-size:13px;font-weight:400;color:var(--dark);}
+.author-loc{font-size:11px;color:var(--muted);}
+
+/* ── NEWSLETTER ── */
+.newsletter-section{
+  background:linear-gradient(135deg,var(--blush) 0%,var(--rose) 100%);
+  text-align:center;
+  padding:80px 5%;
+}
+.newsletter-section .section-title{color:white;}
+.newsletter-section .section-title .ar{color:rgba(255,255,255,0.6);}
+.newsletter-section p{color:rgba(255,255,255,0.75);font-size:14px;margin-bottom:36px;}
+.newsletter-form{
+  display:flex;gap:0;max-width:440px;margin:0 auto;
+  border-radius:2px;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.3);
+}
+.newsletter-form input{
+  flex:1;padding:14px 20px;background:rgba(255,255,255,0.15);
+  border:none;outline:none;color:white;font-family:'Jost',sans-serif;
+  font-size:13px;backdrop-filter:blur(4px);
+}
+.newsletter-form input::placeholder{color:rgba(255,255,255,0.5);}
+.newsletter-form button{
+  padding:14px 24px;background:white;border:none;cursor:pointer;
+  font-size:11px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--rose);font-family:'Jost',sans-serif;font-weight:500;
+  transition:background 0.25s;
+}
+.newsletter-form button:hover{background:var(--cream);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--dark);
+  color:rgba(255,255,255,0.5);
+  padding:60px 5% 30px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:48px;margin-bottom:48px;
+}
+.footer-brand .nav-logo{color:white;display:inline-block;margin-bottom:14px;}
+.footer-brand p{font-size:13px;line-height:1.8;max-width:240px;}
+.footer-brand p .ar{font-family:'Noto Naskh Arabic',serif;direction:rtl;display:block;margin-top:6px;font-size:12px;}
+.footer-col h4{
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  color:white;margin-bottom:18px;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul a{
+  font-size:13px;color:rgba(255,255,255,0.45);
+  text-decoration:none;transition:color 0.2s;
+}
+.footer-col ul a:hover{color:white;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;flex-wrap:wrap;gap:12px;
+}
+.social-links{display:flex;gap:16px;}
+.social-links a{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.12);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,0.4);text-decoration:none;font-size:13px;
+  transition:all 0.25s;
+}
+.social-links a:hover{border-color:var(--rose);color:var(--rose);}
+
+/* ── MODAL ── */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(42,31,26,0.6);
+  backdrop-filter:blur(4px);z-index:1000;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-bg.open{display:flex;}
+.modal{
+  background:var(--cream);max-width:560px;width:100%;
+  border-radius:4px;overflow:hidden;
+  animation:modalIn 0.3s ease;
+}
+@keyframes modalIn{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal-img{
+  height:280px;background:var(--warm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:80px;position:relative;
+}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,0.8);border:none;cursor:pointer;
+  font-size:18px;display:flex;align-items:center;justify-content:center;
+  color:var(--dark);transition:all 0.2s;
+}
+.modal-close:hover{background:var(--dark);color:white;}
+.modal-body{padding:32px;}
+.modal-category{
+  font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:10px;display:block;
+}
+.modal-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;font-weight:300;color:var(--dark);margin-bottom:6px;
+}
+.modal-name-ar{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:16px;color:var(--muted);direction:rtl;display:block;margin-bottom:16px;
+}
+.modal-desc{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:20px;}
+.modal-desc .ar{font-family:'Noto Naskh Arabic',serif;direction:rtl;display:block;margin-top:8px;}
+.modal-footer{display:flex;justify-content:space-between;align-items:center;}
+.modal-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:300;color:var(--dark);
+}
+.modal-btn{
+  background:var(--dark);color:var(--cream);
+  padding:12px 28px;border-radius:2px;border:none;
+  font-size:11px;letter-spacing:0.15em;text-transform:uppercase;
+  cursor:pointer;font-family:'Jost',sans-serif;transition:background 0.25s;
+}
+.modal-btn:hover{background:var(--rose);}
+
+/* ── CART ── */
+.cart-indicator{
+  position:fixed;bottom:30px;right:30px;
+  background:var(--dark);color:white;
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;cursor:pointer;z-index:500;
+  box-shadow:0 8px 24px rgba(42,31,26,0.3);
+  transition:all 0.3s;border:none;
+}
+.cart-indicator:hover{background:var(--rose);}
+.cart-count{
+  position:absolute;top:-4px;right:-4px;
+  background:var(--rose);color:white;
+  width:18px;height:18px;border-radius:50%;
+  font-size:10px;display:flex;align-items:center;justify-content:center;
+  font-weight:500;
+}
+
+/* ── RTL MODE ── */
+body.rtl{direction:rtl;}
+body.rtl .nav-links{direction:rtl;}
+body.rtl .hero-desc .ar{display:block;}
+body.rtl nav{flex-direction:row-reverse;}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(30px);transition:all 0.7s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:120px;}
+  .hero-visual{display:none;}
+  .about-strip{grid-template-columns:1fr;}
+  .about-visual-col{min-height:200px;}
+  .products-grid{grid-template-columns:repeat(2,1fr);}
+  .ritual-steps{grid-template-columns:repeat(2,1fr);}
+  .ingredients-grid{grid-template-columns:1fr;}
+  .testimonials-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+}
+@media(max-width:600px){
+  .products-grid{grid-template-columns:1fr;}
+  .ritual-steps{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .newsletter-form{flex-direction:column;}
+  .newsletter-form button{padding:12px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Lumière <span>Skin</span></a>
+  <ul class="nav-links">
+    <li><a href="#products" data-en="Products" data-ar="المنتجات">Products</a></li>
+    <li><a href="#ritual" data-en="Ritual" data-ar="روتينك">Ritual</a></li>
+    <li><a href="#ingredients" data-en="Ingredients" data-ar="المكونات">Ingredients</a></li>
+    <li><a href="#about" data-en="About" data-ar="عنا">About</a></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">العربية</button>
+    <button class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="section-label" data-en="✦ Natural Skincare" data-ar="✦ عناية طبيعية بالبشرة">✦ Natural Skincare</span>
+    <h1 class="hero-title">
+      Your skin<br><em>deserves</em><br>the light
+      <span class="ar-title">بشرتك تستاهل الإشراق</span>
+    </h1>
+    <p class="hero-desc">
+      Crafted from nature's finest — each formula designed to restore, protect, and illuminate your skin's natural radiance.
+      <span class="ar">مصنوعة من أجود ما في الطبيعة — كل تركيبة صُممت لتجديد بشرتك وحمايتها وإشراقها.</span>
+    </p>
+    <div class="hero-cta">
+      <a href="#products" class="btn-dark" data-en="Explore Collection" data-ar="اكتشفي المجموعة">Explore Collection</a>
+      <a href="#ritual" class="btn-outline" data-en="Our Ritual" data-ar="روتيننا">Our Ritual</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-blob"></div>
+      <div class="hero-card-text">
+        <span class="hero-card-label">Bestseller</span>
+        <div class="hero-card-name">Glow Serum</div>
+        <div class="hero-card-price">EGP 320</div>
+        <div class="hero-dots">
+          <div class="hero-dot active"></div>
+          <div class="hero-dot"></div>
+          <div class="hero-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Cruelty Free</span><span class="dot">✦</span>
+    <span>خالي من القسوة</span><span class="dot">✦</span>
+    <span>Natural Ingredients</span><span class="dot">✦</span>
+    <span>مكونات طبيعية</span><span class="dot">✦</span>
+    <span>Dermatologist Tested</span><span class="dot">✦</span>
+    <span>معتمد من الأطباء</span><span class="dot">✦</span>
+    <span>Paraben Free</span><span class="dot">✦</span>
+    <span>خالي من البارابين</span><span class="dot">✦</span>
+    <span>Cruelty Free</span><span class="dot">✦</span>
+    <span>خالي من القسوة</span><span class="dot">✦</span>
+    <span>Natural Ingredients</span><span class="dot">✦</span>
+    <span>مكونات طبيعية</span><span class="dot">✦</span>
+    <span>Dermatologist Tested</span><span class="dot">✦</span>
+    <span>معتمد من الأطباء</span><span class="dot">✦</span>
+    <span>Paraben Free</span><span class="dot">✦</span>
+    <span>خالي من البارابين</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip" id="about">
+  <div class="about-text-col">
+    <span class="section-label" data-en="✦ Our Philosophy" data-ar="✦ فلسفتنا">✦ Our Philosophy</span>
+    <h2 class="section-title" style="font-size:clamp(28px,4vw,44px);margin-bottom:24px;">
+      Beauty rooted<br>in nature
+      <span class="ar">جمال متجذر في الطبيعة</span>
+    </h2>
+    <p>At Lumière, we believe beautiful skin begins with honest ingredients. No fillers, no toxins — just science-backed botanicals that work in harmony with your skin.
+      <span class="ar">في لوميير، نؤمن أن البشرة الجميلة تبدأ بمكونات صادقة. بدون حشوات أو سموم — فقط نباتات مدعومة علمياً تعمل بتناغم مع بشرتك.</span>
+    </p>
+    <p style="margin-top:16px;">Every product is formulated for Egyptian skin — made to thrive in warm climates, resist humidity, and enhance your natural glow.
+      <span class="ar">كل منتج صُمم للبشرة المصرية — لتزدهر في المناخ الدافئ وتقاوم الرطوبة وتعزز إشراقتك الطبيعية.</span>
+    </p>
+  </div>
+  <div class="about-visual-col">
+    <div class="float-card">
+      <span class="num">100%</span>
+      <p data-en="Natural Origin" data-ar="أصل طبيعي">Natural Origin</p>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="products-header fade-up">
+    <div>
+      <span class="section-label" data-en="✦ The Collection" data-ar="✦ المجموعة">✦ The Collection</span>
+      <h2 class="section-title">
+        Our products
+        <span class="ar">منتجاتنا</span>
+      </h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProducts('all')" data-en="All" data-ar="الكل">All</button>
+      <button class="filter-tab" onclick="filterProducts('serum')" data-en="Serums" data-ar="سيروم">Serums</button>
+      <button class="filter-tab" onclick="filterProducts('moisturizer')" data-en="Moisturizers" data-ar="مرطبات">Moisturizers</button>
+      <button class="filter-tab" onclick="filterProducts('cleanser')" data-en="Cleansers" data-ar="منظفات">Cleansers</button>
+      <button class="filter-tab" onclick="filterProducts('mask')" data-en="Masks" data-ar="ماسكات">Masks</button>
+    </div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- RITUAL -->
+<section class="ritual-section" id="ritual">
+  <div class="fade-up">
+    <span class="section-label" data-en="✦ Daily Routine" data-ar="✦ الروتين اليومي">✦ Daily Routine</span>
+    <h2 class="section-title">
+      The Lumière Ritual
+      <span class="ar">روتين لوميير</span>
+    </h2>
+  </div>
+  <div class="ritual-steps">
+    <div class="ritual-step fade-up" data-num="01">
+      <span class="ritual-icon">💧</span>
+      <h3>Cleanse <span class="ar">التنظيف</span></h3>
+      <p>Start with our gentle foam cleanser to remove impurities without stripping moisture.
+        <br><span style="font-family:'Noto Naskh Arabic';direction:rtl;display:block;margin-top:6px;font-size:12px;">ابدئي بمنظف الرغوة اللطيف لإزالة الشوائب دون سلب الرطوبة.</span>
+      </p>
+    </div>
+    <div class="ritual-step fade-up" data-num="02">
+      <span class="ritual-icon">✨</span>
+      <h3>Tone <span class="ar">التونر</span></h3>
+      <p>Balance and prep your skin with our rose water toner infused with hyaluronic acid.
+        <br><span style="font-family:'Noto Naskh Arabic';direction:rtl;display:block;margin-top:6px;font-size:12px;">وازني بشرتك مع تونر ماء الورد الغني بحمض الهيالورونيك.</span>
+      </p>
+    </div>
+    <div class="ritual-step fade-up" data-num="03">
+      <span class="ritual-icon">💫</span>
+      <h3>Treat <span class="ar">السيروم</span></h3>
+      <p>Layer your targeted serum for brightening, hydration, or anti-aging benefits.
+        <br><span style="font-family:'Noto Naskh Arabic';direction:rtl;display:block;margin-top:6px;font-size:12px;">ضعي السيروم المناسب للإشراق أو الترطيب أو مقاومة التجاعيد.</span>
+      </p>
+    </div>
+    <div class="ritual-step fade-up" data-num="04">
+      <span class="ritual-icon">🌙</span>
+      <h3>Seal <span class="ar">المرطب</span></h3>
+      <p>Lock in all the goodness with our lightweight yet nourishing moisturizer.
+        <br><span style="font-family:'Noto Naskh Arabic';direction:rtl;display:block;margin-top:6px;font-size:12px;">أغلقي كل الفوائد بمرطب خفيف ومغذٍّ في نفس الوقت.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingredients-section" id="ingredients">
+  <div class="fade-up">
+    <span class="section-label" data-en="✦ What's Inside" data-ar="✦ ما بداخله">✦ What's Inside</span>
+    <h2 class="section-title">
+      Hero ingredients
+      <span class="ar">المكونات الأساسية</span>
+    </h2>
+  </div>
+  <div class="ingredients-grid">
+    <div class="ingredient-list">
+      <div class="ingredient-item" onclick="showIngredient(0)">
+        <span class="ingredient-num">01</span>
+        <div class="ingredient-name">
+          <strong>Rose Water</strong>
+          <span>Natural toner & soother</span>
+          <span class="ar">ماء الورد — مرطب طبيعي ومهدئ</span>
+        </div>
+        <span class="ingredient-arrow">→</span>
+      </div>
+      <div class="ingredient-item" onclick="showIngredient(1)">
+        <span class="ingredient-num">02</span>
+        <div class="ingredient-name">
+          <strong>Hyaluronic Acid</strong>
+          <span>Deep hydration booster</span>
+          <span class="ar">حمض الهيالورونيك — معزز الترطيب العميق</span>
+        </div>
+        <span class="ingredient-arrow">→</span>
+      </div>
+      <div class="ingredient-item" onclick="showIngredient(2)">
+        <span class="ingredient-num">03</span>
+        <div class="ingredient-name">
+          <strong>Argan Oil</strong>
+          <span>Nourishing & anti-aging</span>
+          <span class="ar">زيت الأرجان — مغذٍّ ومضاد للشيخوخة</span>
+        </div>
+        <span class="ingredient-arrow">→</span>
+      </div>
+      <div class="ingredient-item" onclick="showIngredient(3)">
+        <span class="ingredient-num">04</span>
+        <div class="ingredient-name">
+          <strong>Vitamin C</strong>
+          <span>Brightening & antioxidant</span>
+          <span class="ar">فيتامين C — مشرق ومضاد للأكسدة</span>
+        </div>
+        <span class="ingredient-arrow">→</span>
+      </div>
+      <div class="ingredient-item" onclick="showIngredient(4)">
+        <span class="ingredient-num">05</span>
+        <div class="ingredient-name">
+          <strong>Niacinamide</strong>
+          <span>Pore minimizer & brightener</span>
+          <span class="ar">النياسيناميد — يضيق المسام ويوحد البشرة</span>
+        </div>
+        <span class="ingredient-arrow">→</span>
+      </div>
+    </div>
+    <div class="ingredient-visual" id="ingredientVisual">
+      <div class="ingredient-circle" id="ingredientIcon">🌹</div>
+      <p id="ingredientName">Rose Water <span class="ar">ماء الورد</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="fade-up" style="text-align:center;">
+    <span class="section-label" data-en="✦ Real Reviews" data-ar="✦ آراء حقيقية">✦ Real Reviews</span>
+    <h2 class="section-title">
+      What they say
+      <span class="ar">ماذا قالوا</span>
+    </h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-up">
+      <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testimonial-text">
+        The Glow Serum completely transformed my skin. After 2 weeks my face was visibly brighter and smoother.
+        <span class="ar">السيروم غيّر بشرتي تماماً. بعد أسبوعين بشرتي أكثر إشراقاً ونعومة بشكل واضح.</span>
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar">S</div>
+        <div><div class="author-name">Sara M.</div><div class="author-loc">Cairo, Egypt</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testimonial-text">
+        I love that it's made for our climate. No more heavy creams that clog my pores in summer.
+        <span class="ar">أحب أنه مصنوع لمناخنا. لا مزيد من الكريمات الثقيلة التي تسد المسام في الصيف.</span>
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar">N</div>
+        <div><div class="author-name">Nour A.</div><div class="author-loc">Alexandria, Egypt</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testimonial-text">
+        Finally a skincare brand that understands Egyptian skin. The rose toner is my absolute favourite.
+        <span class="ar">أخيراً براند يفهم البشرة المصرية. تونر الورد هو المفضل المطلق لديّ.</span>
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar">L</div>
+        <div><div class="author-name">Layla H.</div><div class="author-loc">Giza, Egypt</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <span class="section-label" style="color:rgba(255,255,255,0.6);" data-en="✦ Stay Connected" data-ar="✦ ابقي على تواصل">✦ Stay Connected</span>
+  <h2 class="section-title">
+    Get 15% off your first order
+    <span class="ar">احصلي على خصم 15% على أول طلب</span>
+  </h2>
+  <p data-en="Subscribe for skincare tips, new launches & exclusive offers." data-ar="اشتركي للحصول على نصائح العناية والإطلاقات الجديدة والعروض الحصرية.">Subscribe for skincare tips, new launches & exclusive offers.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="your@email.com" id="emailInput"/>
+    <button onclick="subscribe()" data-en="Subscribe" data-ar="اشتركي">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Lumière <span style="color:var(--rose)">Skin</span></a>
+      <p>Natural skincare crafted for radiant skin.
+        <span class="ar">عناية طبيعية مصممة لبشرة مشرقة.</span>
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Shop" data-ar="تسوقي">Shop</h4>
+      <ul>
+        <li><a href="#" data-en="All Products" data-ar="كل المنتجات">All Products</a></li>
+        <li><a href="#" data-en="Serums" data-ar="سيروم">Serums</a></li>
+        <li><a href="#" data-en="Moisturizers" data-ar="مرطبات">Moisturizers</a></li>
+        <li><a href="#" data-en="Cleansers" data-ar="منظفات">Cleansers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="About" data-ar="عنا">About</h4>
+      <ul>
+        <li><a href="#" data-en="Our Story" data-ar="قصتنا">Our Story</a></li>
+        <li><a href="#" data-en="Ingredients" data-ar="المكونات">Ingredients</a></li>
+        <li><a href="#" data-en="Sustainability" data-ar="الاستدامة">Sustainability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Help" data-ar="المساعدة">Help</h4>
+      <ul>
+        <li><a href="#" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a></li>
+        <li><a href="#" data-en="Shipping" data-ar="الشحن">Shipping</a></li>
+        <li><a href="#" data-en="Returns" data-ar="الإرجاع">Returns</a></li>
+        <li><a href="#" data-en="Contact" data-ar="تواصلي معنا">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lumière Skin. All rights reserved.</span>
+    <div class="social-links">
+      <a href="#">ig</a>
+      <a href="#">fb</a>
+      <a href="#">tt</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <div class="modal-img" id="modalImg">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <span id="modalEmoji" style="font-size:80px;"></span>
+    </div>
+    <div class="modal-body">
+      <span class="modal-category" id="modalCat"></span>
+      <div class="modal-name" id="modalName"></div>
+      <span class="modal-name-ar" id="modalNameAr"></span>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-footer">
+        <div class="modal-price" id="modalPrice"></div>
+        <button class="modal-btn" onclick="addFromModal()" data-en="Add to Cart" data-ar="أضيفي للسلة">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<button class="cart-indicator" onclick="toggleCart()">
+  🛍
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+
+<script>
+// ── DATA ──
+const products = [
+  {id:1,emoji:'✨',name:'Glow Serum',nameAr:'سيروم الإشراق',cat:'serum',price:'EGP 320',desc:'Our bestselling vitamin C serum that brightens dark spots and evens skin tone in 2 weeks.',descAr:'سيروم فيتامين C الأكثر مبيعاً الذي يفتح البقع الداكنة ويوحد لون البشرة في أسبوعين.',badge:'Bestseller',bg:'#f2e8e0'},
+  {id:2,emoji:'💧',name:'Hydra Boost Cream',nameAr:'كريم الترطيب الفائق',cat:'moisturizer',price:'EGP 280',desc:'24-hour hydration with hyaluronic acid and ceramides for plump, dewy skin.',descAr:'ترطيب لمدة 24 ساعة بحمض الهيالورونيك والسيراميد لبشرة ممتلئة ومشرقة.',badge:null,bg:'#e8f0f2'},
+  {id:3,emoji:'🌹',name:'Rose Toner',nameAr:'تونر الورد',cat:'cleanser',price:'EGP 180',desc:'Alcohol-free rose water toner that balances pH and preps skin for serum absorption.',descAr:'تونر ماء ورد خالٍ من الكحول يوازن الـ pH ويهيئ البشرة لامتصاص السيروم.',badge:'New',bg:'#f2e8ec'},
+  {id:4,emoji:'🍯',name:'Honey Clay Mask',nameAr:'ماسك العسل والطين',cat:'mask',price:'EGP 220',desc:'Weekly deep-cleansing mask with raw honey and kaolin clay to detox and brighten.',descAr:'ماسك تنظيف عميق أسبوعي بالعسل الخام والطين الكاولين لإزالة السموم والإشراق.',badge:null,bg:'#f0ede0'},
+  {id:5,emoji:'🌿',name:'Calm Cleanser',nameAr:'منظف مهدئ',cat:'cleanser',price:'EGP 160',desc:'Gentle gel cleanser with aloe vera and chamomile for sensitive and reactive skin.',descAr:'منظف جل لطيف بالصبار والبابونج للبشرة الحساسة والمتهيجة.',badge:null,bg:'#e8f2ec'},
+  {id:6,emoji:'🌙',name:'Night Recovery Oil',nameAr:'زيت التعافي الليلي',cat:'serum',price:'EGP 380',desc:'Luxurious overnight facial oil with argan and rosehip to repair and rejuvenate while you sleep.',descAr:'زيت للوجه فاخر بالأرجان وثمر الورد لإصلاح البشرة وتجديدها أثناء النوم.',badge:'Premium',bg:'#ece8f2'},
+];
+
+let cart = 0;
+let lang = 'en';
+let currentFilter = 'all';
+let currentProductId = null;
+
+const ingredients = [
+  {icon:'🌹',name:'Rose Water',nameAr:'ماء الورد'},
+  {icon:'💧',name:'Hyaluronic Acid',nameAr:'حمض الهيالورونيك'},
+  {icon:'🫒',name:'Argan Oil',nameAr:'زيت الأرجان'},
+  {icon:'🍋',name:'Vitamin C',nameAr:'فيتامين C'},
+  {icon:'✨',name:'Niacinamide',nameAr:'النياسيناميد'},
+];
+
+// ── RENDER PRODUCTS ──
+function renderProducts(filter='all'){
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter==='all' ? products : products.filter(p=>p.cat===filter);
+  grid.innerHTML = filtered.map(p=>`
+    <div class="product-card fade-up" onclick="openModal(${p.id})">
+      <div class="product-img-wrap" style="background:${p.bg}">
+        <div class="product-illustration" style="font-size:72px;">${p.emoji}</div>
+        ${p.badge?`<span class="product-badge">${p.badge}</span>`:''}
+      </div>
+      <div class="product-info">
+        <span class="product-category">${p.cat.charAt(0).toUpperCase()+p.cat.slice(1)}</span>
+        <div class="product-name">${p.name}</div>
+        <span class="product-name-ar">${p.nameAr}</span>
+        <div class="product-footer">
+          <div class="product-price"><span class="currency"></span>${p.price}</div>
+          <button class="add-to-cart" onclick="event.stopPropagation();addToCart()" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeFadeUps();
+}
+
+function filterProducts(cat){
+  currentFilter = cat;
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderProducts(cat);
+}
+
+// ── MODAL ──
+function openModal(id){
+  const p = products.find(x=>x.id===id);
+  currentProductId = id;
+  document.getElementById('modalEmoji').textContent = p.emoji;
+  document.getElementById('modalImg').style.background = p.bg;
+  document.getElementById('modalCat').textContent = p.cat.charAt(0).toUpperCase()+p.cat.slice(1);
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalNameAr').textContent = p.nameAr;
+  document.getElementById('modalDesc').innerHTML = p.desc + `<span class="ar">${p.descAr}</span>`;
+  document.getElementById('modalPrice').textContent = p.price;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+function addFromModal(){ addToCart(); closeModal(); }
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+
+// ── CART ──
+function addToCart(){
+  cart++;
+  document.getElementById('cartCount').textContent = cart;
+  const btn = event.target;
+  const orig = btn.textContent;
+  btn.textContent = '✓';
+  btn.style.background = 'var(--rose)';
+  setTimeout(()=>{btn.textContent=orig;btn.style.background='';}, 800);
+}
+function toggleCart(){
+  const el = document.getElementById('cartCount');
+  el.style.transform = 'scale(1.4)';
+  setTimeout(()=>el.style.transform='',200);
+}
+
+// ── INGREDIENTS ──
+function showIngredient(i){
+  const ing = ingredients[i];
+  document.getElementById('ingredientIcon').textContent = ing.icon;
+  document.getElementById('ingredientName').innerHTML = `${ing.name} <span class="ar">${ing.nameAr}</span>`;
+  document.getElementById('ingredientIcon').style.animation = 'none';
+  setTimeout(()=>document.getElementById('ingredientIcon').style.animation='',10);
+}
+
+// ── LANG TOGGLE ──
+function toggleLang(){
+  lang = lang==='en' ? 'ar' : 'en';
+  const btn = document.getElementById('langBtn');
+  btn.textContent = lang==='en' ? 'العربية' : 'English';
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    el.textContent = lang==='en' ? el.dataset.en : el.dataset.ar;
+  });
+  document.body.classList.toggle('rtl', lang==='ar');
+}
+
+// ── SUBSCRIBE ──
+function subscribe(){
+  const input = document.getElementById('emailInput');
+  if(input.value){
+    input.value = '';
+    input.placeholder = lang==='en' ? 'Thanks! 15% off code sent ✓' : 'شكراً! تم إرسال كود الخصم ✓';
+    setTimeout(()=>input.placeholder='your@email.com', 3000);
+  }
+}
+
+// ── NAV ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+let menuOpen = false;
+function toggleMenu(){
+  menuOpen = !menuOpen;
+  document.querySelector('.nav-links').style.display = menuOpen ? 'flex' : '';
+  if(menuOpen){
+    document.querySelector('.nav-links').style.flexDirection = 'column';
+    document.querySelector('.nav-links').style.position = 'absolute';
+    document.querySelector('.nav-links').style.top = '64px';
+    document.querySelector('.nav-links').style.left = '0';
+    document.querySelector('.nav-links').style.width = '100%';
+    document.querySelector('.nav-links').style.background = 'var(--cream)';
+    document.querySelector('.nav-links').style.padding = '20px 5%';
+    document.querySelector('.nav-links').style.borderBottom = '1px solid var(--sand)';
+  }
+}
+
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove',e=>{
+  cursor.style.left = e.clientX-4+'px';
+  cursor.style.top = e.clientY-4+'px';
+  ring.style.left = e.clientX-16+'px';
+  ring.style.top = e.clientY-16+'px';
+});
+document.querySelectorAll('a,button,.product-card,.ingredient-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2.5)';ring.style.transform='scale(0.5)';});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';ring.style.transform='scale(1)';});
+});
+
+// ── SCROLL ANIMATIONS ──
+function observeFadeUps(){
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{threshold:0.1});
+  document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+}
+observeFadeUps();
+
+// ── INIT ──
+renderProducts();
+</script>
+</body>
+</html>
