@@ -1,89 +1,29 @@
-# Lumière Skin — لوميير سكين 🌸
+# Lumière Skin — لوميير سكين
 
-> A bilingual (Arabic / English) skincare brand catalog website — modern, minimal, and bold.
+Bilingual Arabic and English skincare brand catalog: six products, category filtering, product modals and a cart.
 
----
+**Live demo:** https://nadasobhy367-art.github.io/lumiere-skin/
 
-## 🗂 Project Structure
+## What it does
 
-```
-lumiere-skin/
-├── index.html      # Full website (HTML + CSS + JS in one file)
-└── README.md       # This file
-```
+- One-click Arabic/English switch across the whole page
+- Six-product catalog with category filters and a detail modal for each product
+- Four-step ritual section, ingredients explorer and testimonials
+- Cart counter and newsletter signup
+- Custom cursor, scroll animations and a responsive layout
 
----
+## Tech stack
 
-## ✨ Features
+- HTML5, CSS3 and vanilla JavaScript, in a single file
+- Google Fonts (Cormorant Garamond, Jost, Noto Naskh Arabic)
+- Hosted on GitHub Pages
 
-- 🌍 **Bilingual** — Arabic & English with one-click language toggle
-- 🛍 **Product Catalog** — 6 products with category filtering
-- 🔍 **Product Modal** — detailed view for each product
-- 🧴 **Ritual Section** — 4-step skincare routine
-- 🌿 **Ingredients Section** — interactive ingredient explorer
-- ⭐ **Testimonials** — customer reviews
-- 📩 **Newsletter** — email subscription with discount offer
-- 🛒 **Cart Indicator** — add to cart with counter
-- 🎨 **Custom Cursor** — elegant cursor animation
-- 📱 **Fully Responsive** — works on mobile, tablet & desktop
-- 🌙 **Smooth Animations** — scroll-triggered fade-in effects
-
----
-
-## 🎨 Brand Colors (Fuchsia Theme)
-
-| Name     | Hex       |
-|----------|-----------|
-| Cream    | `#fff0f6` |
-| Blush    | `#f090c0` |
-| Fuchsia  | `#e8186e` |
-| Dark     | `#1a0820` |
-| Muted    | `#a06080` |
-
----
-
-## 🚀 How to Run
-
-No installation needed. Just open `index.html` in any browser:
+## How to run it
 
 ```bash
-# Option 1 — double click index.html
-# Option 2 — drag it into your browser
-# Option 3 — use Live Server in VS Code
+open index.html
 ```
 
----
+## What I built
 
-## 🛠 Built With
-
-- HTML5
-- CSS3 (Custom Properties, Grid, Flexbox, Animations)
-- Vanilla JavaScript
-- Google Fonts (Cormorant Garamond, Jost, Noto Naskh Arabic)
-
----
-
-## 📦 Products Included
-
-| Product              | Category     | Price    |
-|----------------------|--------------|----------|
-| Glow Serum           | Serum        | EGP 320  |
-| Hydra Boost Cream    | Moisturizer  | EGP 280  |
-| Rose Toner           | Cleanser     | EGP 180  |
-| Honey Clay Mask      | Mask         | EGP 220  |
-| Calm Cleanser        | Cleanser     | EGP 160  |
-| Night Recovery Oil   | Serum        | EGP 380  |
-
----
-
-## 📝 Customization
-
-To change the brand name, colors, or products — open `index.html` in any code editor (VS Code recommended) and edit:
-
-- **Colors** → `:root` CSS variables at the top
-- **Products** → `const products = [...]` in the `<script>` section
-- **Brand name** → search for `Lumière Skin`
-
----
-
-Made with 💗 — Lumière Skin © 2026
+The whole site: the bilingual content system, the product data and filtering, the modal and cart interactions, and the fuchsia visual identity.
